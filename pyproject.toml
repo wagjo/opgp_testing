@@ -1,0 +1,16 @@
+[project]
+name = "opgo-test"
+version = "0.0.1"
+authors = [
+  { name="wagjo", email="wagjo@wagjo.com" },
+]
+dependencies = [
+    "pytest",
+    "pytest-cov",
+    "pytest-mock"]
+description = "OPGO test"
+
+[tool.pytest]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = ["--import-mode=importlib"]

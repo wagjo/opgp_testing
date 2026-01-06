@@ -1,0 +1,27 @@
+import pytest
+from spse.util import *
+
+def test_faktorial():
+    assert faktorial(0) == 1
+    assert faktorial(1) == 1
+    assert faktorial(2) == 2
+    assert faktorial(3) == 6
+    assert faktorial(4) == 24
+    assert faktorial(5) == 120
+
+def test_fib():
+    assert fib(0) == 0
+    assert fib(1) == 1
+    assert fib(2) == 1
+    assert fib(3) == 2
+
+def test_obrat():
+    assert obrat("ahoj") == "joha"
+    assert obrat("") == ""
+    assert obrat("a") == "a"
+
+
+def test_delenie():
+    assert 2 / 2 == 1
+    with pytest.raises(ZeroDivisionError):
+        2 / 0
