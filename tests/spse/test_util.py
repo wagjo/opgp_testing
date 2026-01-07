@@ -20,8 +20,25 @@ def test_obrat():
     assert obrat("") == ""
     assert obrat("a") == "a"
 
-
 def test_delenie():
     assert 2 / 2 == 1
     with pytest.raises(ZeroDivisionError):
         2 / 0
+
+@pytest.mark.parametrize("hodnoty, ocakavany", [
+    ([1, 2, 3], 2.0),
+    ([1.0, 2.0, 3.0], 2.0),
+    ([0.1, 0.2, 0.3], 0.2),
+    ([0.1 + 0.2, 0.3], 0.3),
+    ([1e10 + 1, 1e10], 1e10 + 0.5),
+    ([], 0.0),
+])
+def test_priemer(hodnoty, ocakavany):
+    vysledok = priemer(hodnoty)
+
+    # assert vysledok == ocakavany  # ERROR
+    assert vysledok == pytest.approx(ocakavany) # OK
+
+    # assert vysledok == pytest.approx(ocakavany, abs=1e-9)     # absolútna tolerancia
+    # assert vysledok == pytest.approx(ocakavany, rel=1e-6)     # relatívna tolerancia
+    # assert vysledok == pytest.approx(ocakavany, abs=1e-10, rel=1e-8)

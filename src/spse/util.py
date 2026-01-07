@@ -11,6 +11,11 @@ def obrat(s):
     if len(s) < 2: return s
     return s[-1] + obrat(s[:-1])
 
+def priemer(hodnoty):
+    if not hodnoty:
+        return 0.0
+    return sum(hodnoty) / len(hodnoty)
+
 def main():
     print("V tomto module su nasledovné funkcie:")
     print(f"- Faktoriál (faktoriál čísla 30 je {faktorial(30)})")
