@@ -1,4 +1,5 @@
 import pytest
+from hypothesis import given, strategies as st
 from spse.util import *
 
 def test_faktorial():
@@ -14,6 +15,10 @@ def test_fib():
     assert fib(1) == 1
     assert fib(2) == 1
     assert fib(3) == 2
+
+@given(st.text())
+def test_obrat_all(s):
+    assert obrat(obrat(s)) == s
 
 def test_obrat():
     assert obrat("ahoj") == "joha"

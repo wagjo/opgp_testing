@@ -1,14 +1,12 @@
 [project]
-name = "opgo-test"
+name = "opgp-test"
 version = "0.0.1"
-authors = [
-  { name="wagjo", email="wagjo@wagjo.com" },
-]
 dependencies = [
     "pytest",
     "pytest-cov",
-    "pytest-mock"]
-description = "OPGO test"
+    "pytest-mock",
+    "hypothesis"]
+description = "OPGP test"
 
 [tool.pytest]
 pythonpath = ["src"]
